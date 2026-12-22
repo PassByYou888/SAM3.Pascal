@@ -1,0 +1,217 @@
+object Sam3MaskGeometryForm: T314MaskGeometryForm
+  Left = 40
+  Top = 40
+  Caption = 'SAM3 掩膜转 Z 几何  -  多边形图、测量、导出'
+  ClientHeight = 820
+  ClientWidth = 1280
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  TextHeight = 22
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1280
+    Height = 104
+    Align = alTop
+    BevelOuter = bvNone
+    TabOrder = 0
+    object lblHint: TLabel
+      Left = 596
+      Top = 23
+      Width = 270
+      Height = 24
+      AutoSize = False
+      Caption = '掩膜 → 二值 → 分割 → 多边形图'
+      Layout = tlCenter
+    end
+    object lblStatus: TLabel
+      Left = 878
+      Top = 23
+      Width = 386
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '就绪'
+      Layout = tlCenter
+    end
+    object lblMorph: TLabel
+      Left = 16
+      Top = 66
+      Width = 72
+      Height = 24
+      AutoSize = False
+      Caption = '掩膜修正'
+      Layout = tlCenter
+    end
+    object lblMorphInfo: TLabel
+      Left = 630
+      Top = 66
+      Width = 590
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '关闭'
+      Layout = tlCenter
+    end
+    object btnSegment: TButton
+      Left = 16
+      Top = 13
+      Width = 160
+      Height = 36
+      Caption = '分割 person'
+      TabOrder = 0
+      OnClick = BtnSegmentClick
+    end
+    object btnDetail: TButton
+      Left = 188
+      Top = 13
+      Width = 136
+      Height = 36
+      Caption = '细节: 1.0'
+      TabOrder = 1
+      OnClick = BtnDetailClick
+    end
+    object btnExport: TButton
+      Left = 336
+      Top = 13
+      Width = 130
+      Height = 36
+      Caption = '导出 JSON'
+      TabOrder = 2
+      OnClick = BtnExportClick
+    end
+    object btnClear: TButton
+      Left = 478
+      Top = 13
+      Width = 100
+      Height = 36
+      Caption = '清空'
+      TabOrder = 3
+      OnClick = BtnClearClick
+    end
+    object chkDenoise: TCheckBox
+      Left = 92
+      Top = 64
+      Width = 130
+      Height = 28
+      Caption = '去噪 3x3'
+      TabOrder = 4
+      OnChange = ChkMorphChange
+    end
+    object chkMorph: TCheckBox
+      Left = 226
+      Top = 64
+      Width = 130
+      Height = 28
+      Caption = '开+闭运算'
+      TabOrder = 5
+      OnChange = ChkMorphChange
+    end
+    object chkPrune: TCheckBox
+      Left = 360
+      Top = 64
+      Width = 130
+      Height = 28
+      Caption = '剪枝+填充'
+      TabOrder = 6
+      OnChange = ChkMorphChange
+    end
+    object chkSmooth: TCheckBox
+      Left = 494
+      Top = 64
+      Width = 130
+      Height = 28
+      Caption = '边缘平滑'
+      TabOrder = 7
+      OnChange = ChkMorphChange
+    end
+  end
+  object pnlLog: TPanel
+    Left = 0
+    Top = 670
+    Width = 1280
+    Height = 150
+    Align = alBottom
+    BevelOuter = bvNone
+    TabOrder = 1
+    object memoLog: TMemo
+      Left = 6
+      Top = 6
+      Width = 1268
+      Height = 138
+      Align = alClient
+      BorderSpacing.Left = 6
+      BorderSpacing.Top = 6
+      BorderSpacing.Right = 6
+      BorderSpacing.Bottom = 6
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+  end
+  object pnlSource: TPanel
+    Left = 0
+    Top = 104
+    Width = 720
+    Height = 566
+    Align = alLeft
+    BevelOuter = bvNone
+    TabOrder = 2
+    object glSource: TDrawEngine_OpenGL
+      Left = 2
+      Top = 2
+      Width = 716
+      Height = 562
+      Align = alClient
+      Anchors = [akLeft, akTop, akRight, akBottom]
+    end
+  end
+  object pnlResult: TPanel
+    Left = 720
+    Top = 104
+    Width = 560
+    Height = 566
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 3
+    object memoStats: TMemo
+      Left = 0
+      Top = 350
+      Width = 560
+      Height = 216
+      Align = alBottom
+      BorderStyle = bsNone
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+      WordWrap = False
+    end
+    object glGeom: TDrawEngine_OpenGL
+      Left = 2
+      Top = 2
+      Width = 556
+      Height = 372
+      Align = alClient
+      Anchors = [akLeft, akTop, akRight, akBottom]
+    end
+  end
+  object timer1: TTimer
+    Interval = 33
+    OnTimer = Timer1Timer
+    Left = 24
+    Top = 120
+  end
+end

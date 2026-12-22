@@ -1,0 +1,91 @@
+# SAM3.Pascal
+
+## Summary
+
+SAM3.Pascal is the standalone Pascal-side release of Meta SAM 3 (Segment Anything with Concepts) together with the C++ inference engine sources: 6 client units (Z.Sam3.*), a C++17/CMake/ggml GGUF engine with a LingoFuse IPC service layer (sam3_service.exe, application sam3_api), a 320-file compile dependency closure, and 61 runnable demos in two suites (31 Lazarus LCL and 30 Delphi FMX). It targets Windows x64 with Delphi Studio 37 and Lazarus 4.8 / FPC 3.2.2.
+
+## Key facts
+
+- Repository: https://github.com/PassByYou888/SAM3.Pascal (mirror: https://gitee.com/passbyyou888/SAM3.Pascal)
+- License: MIT for original work; cpp/ is an Apache-2.0 derivative of ropoctl/sam3cpp; third-party components keep their licenses. See LICENSE_OVERVIEW.md, THIRD_PARTY_NOTICES.md and LICENSES/.
+- Client namespace: Z.Sam3.* (6 units in src/, about 3,805 physical lines).
+- Dependency closure: dep/ (320 files, 64.0 MB; AGG, MemoryRaster, JPEG/JLS/WebP/PNG, JSON, IPC, Z base, font assets).
+- C++ engine: cpp/ (1,933 files) — ggml backends, GGUF loader, SAM3 pipeline, sam3_service_lf IPC service, build scripts, Python/Rust bindings, read-only third_party/ggml.
+- Demos: 31 Lazarus LCL projects numbered _310-_340 (complete) in demos/lazarus; 30 Delphi FMX projects numbered _310-_339 (no _340) in demos/delphi.
+- Screenshots: 59 JPGs (Lazarus 31, Delphi 28; _317, _318, _340 have no Delphi capture), quality 50, log paths OCR-masked, embedded with captions in README.md and README_en.md.
+- Models: not in Git; fetched from https://www.modelscope.cn/models/PassByYou888/sam3-gguf or https://huggingface.co/rob-laz/sam3-gguf via python download_models.py (variants f16, q8_0, f32).
+
+## Capabilities
+
+- sam3_info, sam3_text_segment, sam3_segment (point/box), sam3_rich (presence, semantic map, top-k instances, sessions) over LingoFuse IPC (default endpoint ipc:sam3_svc, env SAM3_ENDPOINT).
+- Client-side raster decode and overlays, post-processing, morphology clean-up chain, mask to polygon graph / SVG, region and hole metrics.
+- Demos cover text/point/box prompts, rich prompts, session reuse, geometry, simplification, unions, morphology, COCO/YOLO labels, cut-outs, HTML reports, SVG export and a six-item API smoke self-test (_330).
+- All Pascal dependencies needed by the demos are vendored in dep/; no global library path is required.
+
+## Quick start
+
+1. Clone https://github.com/PassByYou888/SAM3.Pascal.git.
+2. Build demos: lazarus `lazbuild -B <project>.lpi`; delphi `rsvars.bat` then `msbuild /t:Build /p:Config=Release /p:Platform=Win64 <project>.dproj`.
+3. Build the service: in cpp\sam3_service_lf run `pwsh .\build_service.ps1` (with -Cuda for GPU builds).
+4. Stage runtime: `python download_models.py --deploy-dir demos\lazarus\binary` and `.\demos\runtime\copy_runtime.ps1 -ServiceExe <sam3_service.exe>`; add `<demo>_data.jpg` for every demo except _313 and _340.
+5. Run `_330_Sam3_Api_Smoke.exe --auto` from the binary folder; demos reuse a live service or spawn sam3_service.exe via Sam3BootOrLaunch.
+
+## API and unit map
+
+- src/Z.Sam3.API.pas: protocol constants, request builders, TSam3_Client, TSam3_Job parsing.
+- src/Z.Sam3.Runtime.pas: endpoint, process probe, Sam3_Launch_Service, Sam3_Boot (connect + probe only), async boot, Sam3_Shutdown.
+- src/Z.Sam3.Raster.pas: image decoding, mask and overlay preview.
+- src/Z.Sam3.Post.pas: confidence filter, box merge, post-processing.
+- src/Z.Sam3.Morph.pas: denoise, erode, dilate, open, close, smooth clean-up chain.
+- src/Z.Sam3.Geometry.pas: mask to polygon graph, simplification, SVG export, metrics.
+- demos/lazarus/Common/Sam3Port.Kit.pas and demos/delphi/Common/Z.Sam3.FMX.pas: demo logging, capture and Sam3BootOrLaunch helpers.
+- dep/: Z base, AGG, MemoryRaster/JPEG/JLS/WebP/PNG, JSON, IPC, clean-room Z.AES/Z.Int128, font assets.
+
+## Repository index
+
+- README.md — Chinese main documentation and screenshot gallery.
+- README_en.md — English documentation and screenshot gallery.
+- PLATFORM_COMPATIBILITY.md — platform, compiler and compatibility statement.
+- docs/README.md, docs/README_en.md — documentation index.
+- docs/architecture.md, docs/architecture_en.md — two-process architecture and data flow.
+- docs/build-cpp.md, docs/build-cpp_en.md — C++ engine and service build, model deployment.
+- docs/build-pascal.md, docs/build-pascal_en.md — dependency closure, Delphi/Lazarus build, runtime deployment.
+- docs/api.md, docs/api_en.md — Z.Sam3.* client API.
+- docs/module-map.md, docs/module-map_en.md — unit and dependency map.
+- docs/verification.md, docs/verification_en.md — build, gate and smoke verification record.
+- docs/screenshots.md, docs/screenshots_en.md — screenshot index and masking notes.
+- demos/README.md, demos/README_en.md — demo navigation for all 31 topics.
+- download_models.py — root model downloader and deployer.
+- THIRD_PARTY_NOTICES.md, LICENSE_OVERVIEW.md, LICENSES/ — attribution, licenses and residual risks.
+
+## Demos and screenshots
+
+- 31 Lazarus LCL projects under demos/lazarus, numbers _310-_340.
+- 30 Delphi FMX projects under demos/delphi, numbers _310-_339.
+- 59 JPG screenshots under demos/screenshots; every image has one caption and is embedded once in both root README files.
+
+## Verification
+
+- Privacy check: 543 text files checked, 0 violations (excluding read-only cpp/third_party; one upstream file with 3 disclosed hits).
+- Markdown layout check: all Markdown files pass, 0 violations.
+- Builds: Lazarus 31/31 (5 jobs, 162 s); Delphi 30/30 (8 jobs, 61 s; 60 s after the boot helper).
+- End-to-end smoke `_330_Sam3_Api_Smoke.exe --auto` with CPU service and F16 weights: 6/6 PASS on Lazarus (171 s) and 6/6 PASS on Delphi (171 s); mask 904x600, 2,651 vertices, 151 holes, 216,809 px2.
+
+## Limits
+
+- Verified on Windows x64 only; Linux/macOS untested.
+- Only _330 was run end to end; the other 30 topics are build-verified with captures.
+- Delphi suite lacks _340; _317, _318, _340 have no Delphi captures.
+- Text prompts use the CLIP BPE English vocabulary; Chinese prompts unsupported.
+- CUDA/Vulkan/Metal service backends untested; smoke used CPU + F16.
+- Model weights, sam3_service.exe and the demo input photo are not shipped.
+
+## Related projects
+
+- LayaForPascal — https://gitee.com/passbyyou888/LayaForPascal — shared release layout, license structure and bilingual documentation style.
+- Z-H265 — source of the clean-room dep/Z.AES.pas and dep/Z.Int128.pas.
+- Meta SAM 3 — https://github.com/facebookresearch/sam3 ; upstream C++ https://github.com/ropoctl/sam3cpp .
+
+## Keywords
+
+sam3, sam, segment-anything, segment-anything-3, pascal, delphi, lazarus, free-pascal, fpc, lingofuse, gguf, ggml, computer-vision, image-segmentation, mask, polygon, svg, z-framework

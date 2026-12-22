@@ -1,0 +1,131 @@
+object Sam3GeometrySimplifyForm: T331GeometrySimplifyForm
+  Left = 260
+  Top = 120
+  Width = 1280
+  Height = 820
+  Constraints.MinHeight = 640
+  Constraints.MinWidth = 1150
+  Caption = '轮廓简化四档 0.5 / 1 / 2 / 4 px  -  SAM3 / LingoFuse'
+  ClientHeight = 820
+  ClientWidth = 1280
+  Color = clBtnFace
+  Font.Charset = GB2312_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  TextHeight = 21
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1280
+    Height = 330
+    Align = alTop
+    BevelOuter = bvNone
+    TabOrder = 0
+    object lblWords: TLabel
+      Left = 16
+      Top = 22
+      Width = 64
+      Height = 24
+      AutoSize = False
+      Caption = #25552#31034#35789
+      Layout = tlCenter
+    end
+    object lblStatus: TLabel
+      Left = 604
+      Top = 24
+      Width = 660
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = #23601#32490
+      Layout = tlCenter
+    end
+    object edWords: TEdit
+      Left = 112
+      Top = 15
+      Width = 300
+      Height = 29
+      TabOrder = 0
+      Text = 'person'
+    end
+    object btnRun: TButton
+      Left = 428
+      Top = 13
+      Width = 160
+      Height = 36
+      Caption = #24320#22987#31616#21270
+      TabOrder = 1
+      OnClick = btnRunClick
+    end
+    object memoIntro: TMemo
+      Left = 16
+      Top = 60
+      Width = 1248
+      Height = 256
+      Anchors = [akLeft, akTop, akRight]
+      Font.Charset = GB2312_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      Font.Style = []
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 2
+    end
+  end
+  object pnlLog: TPanel
+    Left = 0
+    Top = 670
+    Width = 1280
+    Height = 150
+    Align = alBottom
+    BevelOuter = bvNone
+    TabOrder = 1
+    object memoLog: TMemo
+      Left = 0
+      Top = 0
+      Width = 1280
+      Height = 150
+      Align = alClient
+      Font.Charset = GB2312_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      Font.Style = []
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+  end
+  object pnlResult: TPanel
+    Left = 0
+    Top = 330
+    Width = 1280
+    Height = 340
+    Align = alClient
+    BevelOuter = bvNone
+    Caption = 'pnlResult'
+    TabOrder = 2
+    object glResult: TDrawEngine_OpenGL
+      Left = 0
+      Top = 0
+      Width = 1280
+      Height = 340
+      Align = alClient
+    end
+  end
+  object Timer1: TTimer
+    Interval = 100
+    OnTimer = Timer1Timer
+    Left = 1200
+    Top = 300
+  end
+end

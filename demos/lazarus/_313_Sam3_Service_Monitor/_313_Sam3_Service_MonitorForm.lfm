@@ -1,0 +1,103 @@
+object Sam3ServiceMonitorForm: T313ServiceMonitorForm
+  Left = 60
+  Top = 40
+  Caption = 'SAM3 服务监视  -  实时遥测'
+  ClientHeight = 720
+  ClientWidth = 1100
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  TextHeight = 22
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1100
+    Height = 64
+    Align = alTop
+    BevelOuter = bvNone
+    TabOrder = 0
+    object btnProbe: TButton
+      Left = 16
+      Top = 13
+      Width = 140
+      Height = 36
+      Caption = '探测一次'
+      TabOrder = 0
+      OnClick = BtnProbeClick
+    end
+    object btnPoll: TButton
+      Left = 168
+      Top = 13
+      Width = 140
+      Height = 36
+      Caption = '开始轮询'
+      TabOrder = 1
+      OnClick = BtnPollClick
+    end
+    object lblStatus: TLabel
+      Left = 328
+      Top = 23
+      Width = 756
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '就绪'
+      Layout = tlCenter
+    end
+  end
+  object pnlLog: TPanel
+    Left = 0
+    Top = 580
+    Width = 1100
+    Height = 140
+    Align = alBottom
+    BevelOuter = bvNone
+    TabOrder = 1
+    object memoLog: TMemo
+      Left = 6
+      Top = 6
+      Width = 1088
+      Height = 128
+      Align = alClient
+      BorderSpacing.Left = 6
+      BorderSpacing.Top = 6
+      BorderSpacing.Right = 6
+      BorderSpacing.Bottom = 6
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+  end
+  object pnlBody: TPanel
+    Left = 0
+    Top = 64
+    Width = 1100
+    Height = 516
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 2
+    object glGauge: TDrawEngine_OpenGL
+      Left = 2
+      Top = 2
+      Width = 1096
+      Height = 512
+      Align = alClient
+      Anchors = [akLeft, akTop, akRight, akBottom]
+    end
+  end
+  object timer1: TTimer
+    Interval = 120
+    OnTimer = Timer1Timer
+    Left = 24
+    Top = 120
+  end
+end

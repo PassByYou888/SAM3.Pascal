@@ -1,0 +1,185 @@
+﻿object _318_Sam3_Rich_Geometry_Form: T_318_Sam3_Rich_Geometry_Form
+  Left = 0
+  Top = 0
+  Caption = 'SAM3 富提示 - 正负点 / 多框 / 文本+框 / 会话复用（中文）'
+  ClientHeight = 820
+  ClientWidth = 1280
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnClose = FormClose
+  DesignerMasterStyle = 0
+  object PanelTop: TPanel
+    Align = Top
+    Size.Width = 1280.000000000000000000
+    Size.Height = 128.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object BtnPoint: TButton
+      Position.X = 14.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 110.000000000000000000
+      Size.Height = 34.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = '单点提示'
+      OnClick = BtnPointClick
+    end
+    object BtnNeg: TButton
+      Position.X = 130.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 34.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = '正点+负点'
+      OnClick = BtnNegClick
+    end
+    object BtnBox: TButton
+      Position.X = 256.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 110.000000000000000000
+      Size.Height = 34.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = '单框提示'
+      OnClick = BtnBoxClick
+    end
+    object BtnTwoBox: TButton
+      Position.X = 372.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 34.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Text = '正框+负框'
+      OnClick = BtnTwoBoxClick
+    end
+    object BtnCombo: TButton
+      Position.X = 498.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 110.000000000000000000
+      Size.Height = 34.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+      Text = '文本+框'
+      OnClick = BtnComboClick
+    end
+    object BtnSession: TButton
+      Position.X = 614.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 130.000000000000000000
+      Size.Height = 34.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      Text = '会话连跑三词'
+      OnClick = BtnSessionClick
+    end
+    object BtnClear: TButton
+      Position.X = 750.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 90.000000000000000000
+      Size.Height = 34.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 6
+      Text = '清空'
+      OnClick = BtnClearClick
+    end
+    object LblPresence: TLabel
+      Position.X = 14.000000000000000000
+      Position.Y = 52.000000000000000000
+      Size.Width = 820.000000000000000000
+      Size.Height = 24.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Presence: 等待推理'
+      TabOrder = 7
+    end
+    object LblStatus: TLabel
+      Anchors = [akLeft, akTop, akRight]
+      Position.X = 846.000000000000000000
+      Position.Y = 54.000000000000000000
+      Size.Width = 420.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = '就绪'
+      TabOrder = 8
+    end
+    object LblTip: TLabel
+      Position.X = 14.000000000000000000
+      Position.Y = 78.000000000000000000
+      Size.Width = 1250.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = '绿框=正提示，红框=负提示；框用归一化 cx,cy,w,h 传输，服务端按 roi-align 网格池化后与框位置编码相加。'
+      TabOrder = 9
+    end
+    object LblSession: TLabel
+      Position.X = 14.000000000000000000
+      Position.Y = 102.000000000000000000
+      Size.Width = 1250.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = '会话: 未开启'
+      TabOrder = 10
+    end
+  end
+  object PanelLog: TPanel
+    Align = Bottom
+    Position.Y = 670.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 150.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    object MemoLog: TMemo
+      Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+      DataDetectorTypes = []
+      Align = Client
+      Size.Width = 1280.000000000000000000
+      Size.Height = 150.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+    end
+  end
+  object PanelSource: TPanel
+    Align = Left
+    Position.Y = 128.000000000000000000
+    Size.Width = 640.000000000000000000
+    Size.Height = 542.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    object BoxOriginal: TPaintBox
+      Align = Client
+      ClipChildren = True
+      ClipParent = True
+      Size.Width = 640.000000000000000000
+      Size.Height = 542.000000000000000000
+      Size.PlatformDefault = False
+      OnPaint = BoxOriginalPaint
+    end
+  end
+  object PanelResult: TPanel
+    Align = Client
+    Position.X = 640.000000000000000000
+    Position.Y = 128.000000000000000000
+    Size.Width = 640.000000000000000000
+    Size.Height = 542.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 3
+    object BoxResult: TPaintBox
+      Align = Client
+      ClipChildren = True
+      ClipParent = True
+      Size.Width = 640.000000000000000000
+      Size.Height = 542.000000000000000000
+      Size.PlatformDefault = False
+      OnPaint = BoxResultPaint
+    end
+  end
+  object Timer1: TTimer
+    Interval = 33
+    OnTimer = Timer1Timer
+    Left = 24
+    Top = 120
+  end
+end

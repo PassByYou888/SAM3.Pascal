@@ -1,0 +1,41 @@
+* text=auto
+
+# Pascal sources, forms and project files: keep CRLF working copies
+*.pas text eol=crlf
+*.inc text eol=crlf
+*.dpr text eol=crlf
+*.dproj text eol=crlf
+*.fmx text eol=crlf
+*.dfm text eol=crlf
+*.lfm text eol=crlf
+*.lpr text eol=crlf
+*.lpi text eol=crlf
+*.lpk text eol=crlf
+*.pms text eol=crlf
+*.rc text eol=crlf
+*.md text eol=crlf
+*.txt text eol=crlf
+*.json text eol=crlf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.py text eol=crlf
+*.yml text eol=crlf
+*.toml text eol=crlf
+
+# Binary artifacts
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
+*.ico binary
+*.bmp binary
+*.RES binary
+*.res binary
+*.zFont binary
+*.obj binary
+*.asm binary
+*.dll binary
+*.exe binary
+*.gguf binary
+*.gz binary

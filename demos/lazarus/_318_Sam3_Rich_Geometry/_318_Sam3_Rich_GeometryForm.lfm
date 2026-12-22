@@ -1,0 +1,200 @@
+object Sam3RichGeometryForm: T318RichGeometryForm
+  Left = 40
+  Top = 40
+  Caption = 'SAM3 富提示  -  正负点 / 多框 / 文本+框 / 会话复用'
+  ClientHeight = 820
+  ClientWidth = 1280
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  TextHeight = 22
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1280
+    Height = 128
+    Align = alTop
+    BevelOuter = bvNone
+    TabOrder = 0
+    object lblPresence: TLabel
+      Left = 14
+      Top = 52
+      Width = 820
+      Height = 24
+      AutoSize = False
+      Caption = 'Presence: 等待推理'
+      Layout = tlCenter
+    end
+    object lblStatus: TLabel
+      Left = 846
+      Top = 54
+      Width = 420
+      Height = 22
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '就绪'
+      Layout = tlCenter
+    end
+    object lblTip: TLabel
+      Left = 14
+      Top = 78
+      Width = 1240
+      Height = 22
+      AutoSize = False
+      Caption = '绿框=正提示，红框=负提示；框用归一化 cx,cy,w,h 传输，服务端按 roi-align 网格池化后与框位置编码相加。'
+      Layout = tlCenter
+    end
+    object lblSession: TLabel
+      Left = 14
+      Top = 102
+      Width = 1240
+      Height = 22
+      AutoSize = False
+      Caption = '会话: 未开启'
+      Layout = tlCenter
+    end
+    object btnPoint: TButton
+      Left = 14
+      Top = 10
+      Width = 110
+      Height = 34
+      Caption = '单点提示'
+      TabOrder = 0
+      OnClick = BtnPointClick
+    end
+    object btnNeg: TButton
+      Left = 130
+      Top = 10
+      Width = 120
+      Height = 34
+      Caption = '正点+负点'
+      TabOrder = 1
+      OnClick = BtnNegClick
+    end
+    object btnBox: TButton
+      Left = 256
+      Top = 10
+      Width = 110
+      Height = 34
+      Caption = '单框提示'
+      TabOrder = 2
+      OnClick = BtnBoxClick
+    end
+    object btnTwoBox: TButton
+      Left = 372
+      Top = 10
+      Width = 120
+      Height = 34
+      Caption = '正框+负框'
+      TabOrder = 3
+      OnClick = BtnTwoBoxClick
+    end
+    object btnCombo: TButton
+      Left = 498
+      Top = 10
+      Width = 110
+      Height = 34
+      Caption = '文本+框'
+      TabOrder = 4
+      OnClick = BtnComboClick
+    end
+    object btnSession: TButton
+      Left = 614
+      Top = 10
+      Width = 130
+      Height = 34
+      Caption = '会话连跑三词'
+      TabOrder = 5
+      OnClick = BtnSessionClick
+    end
+    object btnClear: TButton
+      Left = 750
+      Top = 10
+      Width = 90
+      Height = 34
+      Caption = '清空'
+      TabOrder = 6
+      OnClick = BtnClearClick
+    end
+  end
+  object pnlLog: TPanel
+    Left = 0
+    Top = 670
+    Width = 1280
+    Height = 150
+    Align = alBottom
+    BevelOuter = bvNone
+    TabOrder = 1
+    object memoLog: TMemo
+      Left = 6
+      Top = 6
+      Width = 1268
+      Height = 138
+      Align = alClient
+      BorderSpacing.Left = 6
+      BorderSpacing.Top = 6
+      BorderSpacing.Right = 6
+      BorderSpacing.Bottom = 6
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+  end
+  object pnlSource: TPanel
+    Left = 0
+    Top = 128
+    Width = 640
+    Height = 542
+    Align = alLeft
+    BevelOuter = bvNone
+    TabOrder = 2
+    object glOriginal: TDrawEngine_OpenGL
+      Left = 2
+      Top = 2
+      Width = 636
+      Height = 538
+      Align = alClient
+      BorderSpacing.Left = 2
+      BorderSpacing.Top = 2
+      BorderSpacing.Right = 2
+      BorderSpacing.Bottom = 2
+      Anchors = [akLeft, akTop, akRight, akBottom]
+    end
+  end
+  object pnlResult: TPanel
+    Left = 640
+    Top = 128
+    Width = 640
+    Height = 542
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 3
+    object glResult: TDrawEngine_OpenGL
+      Left = 2
+      Top = 2
+      Width = 636
+      Height = 538
+      Align = alClient
+      BorderSpacing.Left = 2
+      BorderSpacing.Top = 2
+      BorderSpacing.Right = 2
+      BorderSpacing.Bottom = 2
+      Anchors = [akLeft, akTop, akRight, akBottom]
+    end
+  end
+  object timer1: TTimer
+    Interval = 33
+    OnTimer = Timer1Timer
+    Left = 24
+    Top = 120
+  end
+end

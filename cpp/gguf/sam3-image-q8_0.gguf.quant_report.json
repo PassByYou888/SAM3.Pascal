@@ -1,0 +1,156 @@
+{
+  "by_qtype": {
+    "F16": {
+      "bytes": 42729984,
+      "tensor_count": 82
+    },
+    "F32": {
+      "bytes": 216321240,
+      "tensor_count": 826
+    },
+    "Q8_0": {
+      "bytes": 821170720,
+      "tensor_count": 460
+    }
+  },
+  "by_stage": {
+    "decoder": {
+      "bytes": 13380820,
+      "quantized_tensor_count": 86,
+      "tensor_count": 247
+    },
+    "encoder": {
+      "bytes": 10168320,
+      "quantized_tensor_count": 60,
+      "tensor_count": 156
+    },
+    "geometry": {
+      "bytes": 11865632,
+      "quantized_tensor_count": 34,
+      "tensor_count": 100
+    },
+    "grounding": {
+      "bytes": 4731904,
+      "quantized_tensor_count": 0,
+      "tensor_count": 10
+    },
+    "other": {
+      "bytes": 279552,
+      "quantized_tensor_count": 1,
+      "tensor_count": 2
+    },
+    "segmentation": {
+      "bytes": 4177412,
+      "quantized_tensor_count": 7,
+      "tensor_count": 32
+    },
+    "text": {
+      "bytes": 526653440,
+      "quantized_tensor_count": 144,
+      "tensor_count": 389
+    },
+    "vision_convs": {
+      "bytes": 31221760,
+      "quantized_tensor_count": 0,
+      "tensor_count": 44
+    },
+    "vision_trunk": {
+      "bytes": 477743104,
+      "quantized_tensor_count": 128,
+      "tensor_count": 388
+    }
+  },
+  "config": {
+    "index": "/Users/rpo/work/sam3cpp/models/mlx-sam3/model.safetensors.index.json",
+    "input": "/Users/rpo/work/sam3cpp/models/mlx-sam3/model.safetensors",
+    "output": "/Users/rpo/work/sam3cpp/models/sam3-image-q8_0.gguf",
+    "outtype": "f16",
+    "regex_overrides": [],
+    "report_only": false,
+    "scheme": "q8_0",
+    "stage_overrides": {}
+  },
+  "fallback_samples": [
+    {
+      "assigned_qtype": "F16",
+      "name": "geometry_encoder.boxes_direct_project.weight",
+      "reason": "fallback",
+      "requested_qtype": "Q8_0",
+      "shape": [
+        256,
+        4
+      ]
+    },
+    {
+      "assigned_qtype": "F16",
+      "name": "geometry_encoder.boxes_pos_enc_project.weight",
+      "reason": "fallback",
+      "requested_qtype": "Q8_0",
+      "shape": [
+        256,
+        258
+      ]
+    },
+    {
+      "assigned_qtype": "F16",
+      "name": "geometry_encoder.points_direct_project.weight",
+      "reason": "fallback",
+      "requested_qtype": "Q8_0",
+      "shape": [
+        256,
+        2
+      ]
+    }
+  ],
+  "requested_vs_assigned": {
+    "F16->F16": 79,
+    "F32->F32": 826,
+    "Q8_0->F16": 3,
+    "Q8_0->Q8_0": 460
+  },
+  "skipped_tensors": [
+    "backbone.vision_backbone.trunk.blocks.0.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.1.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.10.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.11.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.12.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.13.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.14.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.15.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.16.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.17.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.18.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.19.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.2.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.20.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.21.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.22.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.23.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.24.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.25.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.26.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.27.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.28.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.29.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.3.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.30.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.31.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.4.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.5.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.6.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.7.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.8.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.9.attn.freqs_cis"
+  ],
+  "totals": {
+    "compression_vs_reference": 0.6366891660887798,
+    "compression_vs_source": 0.3174616694833328,
+    "output_bytes": 1080221944,
+    "quantized_tensor_count": 460,
+    "reference_bytes": 1696623724,
+    "skipped_tensor_count": 32,
+    "source_bytes": 3402684632,
+    "tensor_count": 1400,
+    "written_tensor_count": 1368
+  }
+}

@@ -1,0 +1,94 @@
+﻿object _313_Sam3_Service_Monitor_Form: T_313_Sam3_Service_Monitor_Form
+  Left = 0
+  Top = 0
+  Caption = 'SAM3 服务监视  -  实时遥测'
+  ClientHeight = 720
+  ClientWidth = 1100
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnClose = FormClose
+  DesignerMasterStyle = 0
+  object PanelTop: TPanel
+    Align = Top
+    Size.Width = 1100.000000000000000000
+    Size.Height = 64.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object BtnProbe: TButton
+      Position.X = 16.000000000000000000
+      Position.Y = 13.000000000000000000
+      Size.Width = 140.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = '探测一次'
+      OnClick = BtnProbeClick
+    end
+    object BtnPoll: TButton
+      Position.X = 168.000000000000000000
+      Position.Y = 13.000000000000000000
+      Size.Width = 140.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = '开始轮询'
+      OnClick = BtnPollClick
+    end
+    object LblStatus: TLabel
+      Anchors = [akLeft, akTop, akRight]
+      Position.X = 328.000000000000000000
+      Position.Y = 23.000000000000000000
+      Size.Width = 756.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = '就绪'
+      TabOrder = 2
+    end
+  end
+  object PanelLog: TPanel
+    Align = Bottom
+    Position.Y = 580.000000000000000000
+    Size.Width = 1100.000000000000000000
+    Size.Height = 140.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    object MemoLog: TMemo
+      Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+      DataDetectorTypes = []
+      Align = Client
+      Margins.Left = 6.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 6.000000000000000000
+      Margins.Bottom = 6.000000000000000000
+      Size.Width = 1100.000000000000000000
+      Size.Height = 140.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+    end
+  end
+  object PanelBody: TPanel
+    Align = Client
+    Position.Y = 64.000000000000000000
+    Size.Width = 1100.000000000000000000
+    Size.Height = 516.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    object BoxGauge: TPaintBox
+      Align = Client
+      ClipChildren = True
+      ClipParent = True
+      Size.Width = 1100.000000000000000000
+      Size.Height = 516.000000000000000000
+      Size.PlatformDefault = False
+      OnPaint = BoxGaugePaint
+    end
+  end
+  object Timer1: TTimer
+    Interval = 200
+    OnTimer = Timer1Timer
+    Left = 24
+    Top = 120
+  end
+end

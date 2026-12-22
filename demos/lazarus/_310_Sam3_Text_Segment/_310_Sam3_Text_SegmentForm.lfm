@@ -1,0 +1,192 @@
+object Sam3TextSegmentForm: T310TextSegmentForm
+  Left = 60
+  Top = 40
+  Caption = 'SAM3 文本提示分割  -  Z 光栅 / LingoFuse'
+  ClientHeight = 800
+  ClientWidth = 1240
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  TextHeight = 22
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1240
+    Height = 104
+    Align = alTop
+    BevelOuter = bvNone
+    TabOrder = 0
+    object lblPrompt: TLabel
+      Left = 16
+      Top = 22
+      Width = 56
+      Height = 24
+      AutoSize = False
+      Caption = '提示词'
+      Layout = tlCenter
+    end
+    object edPrompt: TEdit
+      Left = 82
+      Top = 18
+      Width = 248
+      Height = 30
+      TabOrder = 0
+      Text = 'person'
+    end
+    object btnSegment: TButton
+      Left = 346
+      Top = 15
+      Width = 128
+      Height = 36
+      Caption = '开始分段'
+      TabOrder = 1
+      OnClick = BtnSegmentClick
+    end
+    object btnReload: TButton
+      Left = 486
+      Top = 15
+      Width = 128
+      Height = 36
+      Caption = '重新载入'
+      TabOrder = 2
+      OnClick = BtnReloadClick
+    end
+    object lblStatus: TLabel
+      Left = 640
+      Top = 24
+      Width = 580
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '就绪'
+      Layout = tlCenter
+    end
+    object lblMorph: TLabel
+      Left = 16
+      Top = 66
+      Width = 72
+      Height = 24
+      AutoSize = False
+      Caption = '掩膜修正'
+      Layout = tlCenter
+    end
+    object chkDenoise: TCheckBox
+      Left = 92
+      Top = 66
+      Width = 130
+      Height = 26
+      Caption = '去噪 3x3'
+      TabOrder = 3
+      OnChange = ChkMorphChange
+    end
+    object chkMorph: TCheckBox
+      Left = 226
+      Top = 66
+      Width = 130
+      Height = 26
+      Caption = '开+闭运算'
+      TabOrder = 4
+      OnChange = ChkMorphChange
+    end
+    object chkPrune: TCheckBox
+      Left = 360
+      Top = 66
+      Width = 130
+      Height = 26
+      Caption = '剪枝+填充'
+      TabOrder = 5
+      OnChange = ChkMorphChange
+    end
+    object chkSmooth: TCheckBox
+      Left = 494
+      Top = 66
+      Width = 130
+      Height = 26
+      Caption = '边缘平滑'
+      TabOrder = 6
+      OnChange = ChkMorphChange
+    end
+    object lblMorphInfo: TLabel
+      Left = 640
+      Top = 66
+      Width = 590
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = 'applied: off'
+      Layout = tlCenter
+    end
+  end
+  object pnlLog: TPanel
+    Left = 0
+    Top = 640
+    Width = 1240
+    Height = 160
+    Align = alBottom
+    BevelOuter = bvNone
+    TabOrder = 1
+    object memoLog: TMemo
+      Left = 6
+      Top = 6
+      Width = 1228
+      Height = 148
+      Align = alClient
+      BorderSpacing.Left = 6
+      BorderSpacing.Top = 6
+      BorderSpacing.Right = 6
+      BorderSpacing.Bottom = 6
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+  end
+  object pnlSource: TPanel
+    Left = 0
+    Top = 104
+    Width = 612
+    Height = 536
+    Align = alLeft
+    BevelOuter = bvNone
+    TabOrder = 2
+    object glSource: TDrawEngine_OpenGL
+      Left = 2
+      Top = 2
+      Width = 608
+      Height = 532
+      Align = alClient
+      Anchors = [akLeft, akTop, akRight, akBottom]
+    end
+  end
+  object pnlResult: TPanel
+    Left = 612
+    Top = 104
+    Width = 628
+    Height = 536
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 3
+    object glResult: TDrawEngine_OpenGL
+      Left = 2
+      Top = 2
+      Width = 624
+      Height = 532
+      Align = alClient
+      Anchors = [akLeft, akTop, akRight, akBottom]
+    end
+  end
+  object timer1: TTimer
+    Interval = 33
+    OnTimer = Timer1Timer
+    Left = 24
+    Top = 120
+  end
+end

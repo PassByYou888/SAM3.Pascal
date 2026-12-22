@@ -1,0 +1,213 @@
+object _319_Sam3_Morph_Compare_Form: T_319_Sam3_Morph_Compare_Form
+  Left = 0
+  Top = 0
+  Caption = '掩膜清洗链对比  -  SAM3 / Z 形态学'
+  ClientHeight = 880
+  ClientWidth = 1440
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnClose = FormClose
+  DesignerMasterStyle = 0
+  object PanelTop: TPanel
+    Align = Top
+    Size.Width = 1440.000000000000000000
+    Size.Height = 210.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object LblPrompt: TLabel
+      Position.X = 16.000000000000000000
+      Position.Y = 22.000000000000000000
+      Size.Width = 60.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = '提示词'
+      TabOrder = 0
+    end
+    object EdPrompt: TEdit
+      Position.X = 82.000000000000000000
+      Position.Y = 15.000000000000000000
+      Size.Width = 248.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'person'
+    end
+    object BtnRun: TButton
+      Position.X = 346.000000000000000000
+      Position.Y = 13.000000000000000000
+      Size.Width = 150.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = '开始对比'
+      OnClick = BtnRunClick
+    end
+    object LblStatus: TLabel
+      Anchors = [akLeft, akTop, akRight]
+      Position.X = 516.000000000000000000
+      Position.Y = 24.000000000000000000
+      Size.Width = 900.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = '就绪'
+      TabOrder = 3
+    end
+    object MemoIntro: TMemo
+      Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+      DataDetectorTypes = []
+      ReadOnly = True
+      Position.X = 16.000000000000000000
+      Position.Y = 60.000000000000000000
+      Size.Width = 1408.000000000000000000
+      Size.Height = 138.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+    end
+  end
+  object PanelLog: TPanel
+    Align = Bottom
+    Size.Width = 1440.000000000000000000
+    Size.Height = 150.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    object MemoLog: TMemo
+      Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+      DataDetectorTypes = []
+      Align = Client
+      Margins.Left = 6.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 6.000000000000000000
+      Margins.Bottom = 6.000000000000000000
+      Size.Width = 1440.000000000000000000
+      Size.Height = 150.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+    end
+  end
+  object PanelSource: TPanel
+    Align = Left
+    Size.Width = 480.000000000000000000
+    Size.Height = 520.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    object BoxSource: TPaintBox
+      Align = Client
+      ClipChildren = True
+      ClipParent = True
+      Size.Width = 480.000000000000000000
+      Size.Height = 520.000000000000000000
+      Size.PlatformDefault = False
+      OnPaint = BoxSourcePaint
+    end
+  end
+  object PanelVariants: TPanel
+    Align = Client
+    Size.Width = 960.000000000000000000
+    Size.Height = 520.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 3
+    object Lbl0: TLabel
+      Position.X = 4.000000000000000000
+      Position.Y = 2.000000000000000000
+      Size.Width = 186.000000000000000000
+      Size.Height = 34.000000000000000000
+      Size.PlatformDefault = False
+      Text = '① 关闭（模型原始掩膜）'
+      TabOrder = 0
+    end
+    object Box0: TPaintBox
+      Position.X = 2.000000000000000000
+      Position.Y = 38.000000000000000000
+      Size.Width = 188.000000000000000000
+      Size.Height = 476.000000000000000000
+      Size.PlatformDefault = False
+      ClipChildren = True
+      ClipParent = True
+      OnPaint = Box0Paint
+    end
+    object Lbl1: TLabel
+      Position.X = 194.000000000000000000
+      Position.Y = 2.000000000000000000
+      Size.Width = 186.000000000000000000
+      Size.Height = 34.000000000000000000
+      Size.PlatformDefault = False
+      Text = '② 去噪 3x3（中值）'
+      TabOrder = 1
+    end
+    object Box1: TPaintBox
+      Position.X = 192.000000000000000000
+      Position.Y = 38.000000000000000000
+      Size.Width = 188.000000000000000000
+      Size.Height = 476.000000000000000000
+      Size.PlatformDefault = False
+      ClipChildren = True
+      ClipParent = True
+      OnPaint = Box1Paint
+    end
+    object Lbl2: TLabel
+      Position.X = 384.000000000000000000
+      Position.Y = 2.000000000000000000
+      Size.Width = 186.000000000000000000
+      Size.Height = 34.000000000000000000
+      Size.PlatformDefault = False
+      Text = '③ 开+闭运算'
+      TabOrder = 2
+    end
+    object Box2: TPaintBox
+      Position.X = 382.000000000000000000
+      Position.Y = 38.000000000000000000
+      Size.Width = 188.000000000000000000
+      Size.Height = 476.000000000000000000
+      Size.PlatformDefault = False
+      ClipChildren = True
+      ClipParent = True
+      OnPaint = Box2Paint
+    end
+    object Lbl3: TLabel
+      Position.X = 574.000000000000000000
+      Position.Y = 2.000000000000000000
+      Size.Width = 186.000000000000000000
+      Size.Height = 34.000000000000000000
+      Size.PlatformDefault = False
+      Text = '④ 剪枝+填充'
+      TabOrder = 3
+    end
+    object Box3: TPaintBox
+      Position.X = 572.000000000000000000
+      Position.Y = 38.000000000000000000
+      Size.Width = 188.000000000000000000
+      Size.Height = 476.000000000000000000
+      Size.PlatformDefault = False
+      ClipChildren = True
+      ClipParent = True
+      OnPaint = Box3Paint
+    end
+    object Lbl4: TLabel
+      Position.X = 764.000000000000000000
+      Position.Y = 2.000000000000000000
+      Size.Width = 190.000000000000000000
+      Size.Height = 34.000000000000000000
+      Size.PlatformDefault = False
+      Text = '⑤ 全链（去噪+形态+剪枝+平滑）'
+      TabOrder = 4
+    end
+    object Box4: TPaintBox
+      Position.X = 762.000000000000000000
+      Position.Y = 38.000000000000000000
+      Size.Width = 190.000000000000000000
+      Size.Height = 476.000000000000000000
+      Size.PlatformDefault = False
+      ClipChildren = True
+      ClipParent = True
+      OnPaint = Box4Paint
+    end
+  end
+  object Timer1: TTimer
+    Interval = 33
+    OnTimer = Timer1Timer
+    Left = 24
+    Top = 240
+  end
+end

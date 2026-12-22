@@ -1,0 +1,233 @@
+object Sam3PromptSweepForm: T312PromptSweepForm
+  Left = 40
+  Top = 40
+  Caption = 'SAM3 提示词扫掠  -  Z 光栅 / LingoFuse'
+  ClientHeight = 800
+  ClientWidth = 1280
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  TextHeight = 22
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1280
+    Height = 104
+    Align = alTop
+    BevelOuter = bvNone
+    TabOrder = 0
+    object lblPrompt1: TLabel
+      Left = 16
+      Top = 22
+      Width = 70
+      Height = 24
+      AutoSize = False
+      Caption = '提示词 1'
+      Layout = tlCenter
+    end
+    object lblStatus: TLabel
+      Left = 880
+      Top = 24
+      Width = 390
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = '就绪'
+      Layout = tlCenter
+    end
+    object lblMorph: TLabel
+      Left = 16
+      Top = 66
+      Width = 72
+      Height = 24
+      AutoSize = False
+      Caption = '掩膜修正'
+      Layout = tlCenter
+    end
+    object lblMorphInfo: TLabel
+      Left = 640
+      Top = 66
+      Width = 630
+      Height = 24
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Caption = 'applied: off'
+      Layout = tlCenter
+    end
+    object edPrompt1: TEdit
+      Left = 92
+      Top = 18
+      Width = 200
+      Height = 30
+      TabOrder = 0
+      Text = 'person'
+    end
+    object edPrompt2: TEdit
+      Left = 302
+      Top = 18
+      Width = 200
+      Height = 30
+      TabOrder = 1
+      Text = 'shirt'
+    end
+    object edPrompt3: TEdit
+      Left = 512
+      Top = 18
+      Width = 200
+      Height = 30
+      TabOrder = 2
+      Text = 'swimming pool'
+    end
+    object btnRun: TButton
+      Left = 726
+      Top = 15
+      Width = 128
+      Height = 36
+      Caption = '开始扫掠'
+      TabOrder = 3
+      OnClick = BtnRunClick
+    end
+    object chkDenoise: TCheckBox
+      Left = 92
+      Top = 66
+      Width = 130
+      Height = 26
+      Caption = '去噪 3x3'
+      TabOrder = 4
+      OnChange = ChkMorphChange
+    end
+    object chkMorph: TCheckBox
+      Left = 226
+      Top = 66
+      Width = 130
+      Height = 26
+      Caption = '开+闭运算'
+      TabOrder = 5
+      OnChange = ChkMorphChange
+    end
+    object chkPrune: TCheckBox
+      Left = 360
+      Top = 66
+      Width = 130
+      Height = 26
+      Caption = '剪枝+填充'
+      TabOrder = 6
+      OnChange = ChkMorphChange
+    end
+    object chkSmooth: TCheckBox
+      Left = 494
+      Top = 66
+      Width = 130
+      Height = 26
+      Caption = '边缘平滑'
+      TabOrder = 7
+      OnChange = ChkMorphChange
+    end
+  end
+  object pnlLog: TPanel
+    Left = 0
+    Top = 640
+    Width = 1280
+    Height = 160
+    Align = alBottom
+    BevelOuter = bvNone
+    TabOrder = 1
+    object memoLog: TMemo
+      Left = 6
+      Top = 6
+      Width = 1268
+      Height = 148
+      Align = alClient
+      BorderSpacing.Left = 6
+      BorderSpacing.Top = 6
+      BorderSpacing.Right = 6
+      BorderSpacing.Bottom = 6
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+  end
+  object pnlSource: TPanel
+    Left = 0
+    Top = 104
+    Width = 320
+    Height = 536
+    Align = alLeft
+    BevelOuter = bvNone
+    TabOrder = 2
+    object glSource: TDrawEngine_OpenGL
+      Left = 2
+      Top = 2
+      Width = 316
+      Height = 532
+      Align = alClient
+      Anchors = [akLeft, akTop, akRight, akBottom]
+    end
+  end
+  object pnl1: TPanel
+    Left = 320
+    Top = 104
+    Width = 320
+    Height = 536
+    Align = alLeft
+    BevelOuter = bvNone
+    TabOrder = 3
+    object gl1: TDrawEngine_OpenGL
+      Left = 2
+      Top = 2
+      Width = 316
+      Height = 532
+      Align = alClient
+      Anchors = [akLeft, akTop, akRight, akBottom]
+    end
+  end
+  object pnl2: TPanel
+    Left = 640
+    Top = 104
+    Width = 320
+    Height = 536
+    Align = alLeft
+    BevelOuter = bvNone
+    TabOrder = 4
+    object gl2: TDrawEngine_OpenGL
+      Left = 2
+      Top = 2
+      Width = 316
+      Height = 532
+      Align = alClient
+      Anchors = [akLeft, akTop, akRight, akBottom]
+    end
+  end
+  object pnl3: TPanel
+    Left = 960
+    Top = 104
+    Width = 320
+    Height = 536
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 5
+    object gl3: TDrawEngine_OpenGL
+      Left = 2
+      Top = 2
+      Width = 316
+      Height = 532
+      Align = alClient
+      Anchors = [akLeft, akTop, akRight, akBottom]
+    end
+  end
+  object timer1: TTimer
+    Interval = 33
+    OnTimer = Timer1Timer
+    Left = 24
+    Top = 120
+  end
+end

@@ -1,0 +1,225 @@
+﻿object _315_Sam3_Geometry_Sweep_Form: T_315_Sam3_Geometry_Sweep_Form
+  Left = 0
+  Top = 0
+  Caption = 'SAM3 几何扫掠  -  三个提示，三张多边形图'
+  ClientHeight = 820
+  ClientWidth = 1280
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnClose = FormClose
+  DesignerMasterStyle = 0
+  object PanelTop: TPanel
+    Align = Top
+    Size.Width = 1280.000000000000000000
+    Size.Height = 104.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object BtnRun: TButton
+      Position.X = 16.000000000000000000
+      Position.Y = 13.000000000000000000
+      Size.Width = 150.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = '开始扫掠'
+      OnClick = BtnRunClick
+    end
+    object BtnSave: TButton
+      Position.X = 178.000000000000000000
+      Position.Y = 13.000000000000000000
+      Size.Width = 150.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = '保存产物'
+      OnClick = BtnSaveClick
+    end
+    object LblHint: TLabel
+      Position.X = 344.000000000000000000
+      Position.Y = 23.000000000000000000
+      Size.Width = 420.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = '每个面板都由多边形图绘制，不再直接使用掩膜'
+      TabOrder = 2
+    end
+    object LblStatus: TLabel
+      Anchors = [akLeft, akTop, akRight]
+      Position.X = 784.000000000000000000
+      Position.Y = 23.000000000000000000
+      Size.Width = 480.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = '就绪'
+      TabOrder = 3
+    end
+    object LblMorph: TLabel
+      Position.X = 16.000000000000000000
+      Position.Y = 66.000000000000000000
+      Size.Width = 60.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = '掩膜修正'
+      TabOrder = 20
+    end
+    object ChkMorphOpen: TCheckBox
+      Position.X = 82.000000000000000000
+      Position.Y = 60.000000000000000000
+      Size.Width = 130.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = '去噪 3x3'
+      TabOrder = 21
+      OnChange = ChkMorphChange
+    end
+    object ChkMorphClose: TCheckBox
+      Position.X = 216.000000000000000000
+      Position.Y = 60.000000000000000000
+      Size.Width = 130.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = '开+闭运算'
+      TabOrder = 22
+      OnChange = ChkMorphChange
+    end
+    object ChkMorphErode: TCheckBox
+      Position.X = 350.000000000000000000
+      Position.Y = 60.000000000000000000
+      Size.Width = 130.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = '剪枝+填充'
+      TabOrder = 23
+      OnChange = ChkMorphChange
+    end
+    object ChkMorphDilate: TCheckBox
+      Position.X = 484.000000000000000000
+      Position.Y = 60.000000000000000000
+      Size.Width = 130.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = '边缘平滑'
+      TabOrder = 24
+      OnChange = ChkMorphChange
+    end
+    object LblMorphInfo: TLabel
+      Anchors = [akLeft, akTop, akRight]
+      Position.X = 630.000000000000000000
+      Position.Y = 66.000000000000000000
+      Size.Width = 620.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = '关闭'
+      TabOrder = 25
+    end
+  end
+  object PanelLog: TPanel
+    Align = Bottom
+    Position.Y = 630.000000000000000000
+    Size.Width = 1280.000000000000000000
+    Size.Height = 150.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    object MemoLog: TMemo
+      Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+      DataDetectorTypes = []
+      Align = Client
+      Margins.Left = 6.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 6.000000000000000000
+      Margins.Bottom = 6.000000000000000000
+      Size.Width = 1280.000000000000000000
+      Size.Height = 150.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+    end
+  end
+  object PanelA: TPanel
+    Align = Left
+    Position.Y = 64.000000000000000000
+    Size.Width = 426.000000000000000000
+    Size.Height = 566.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    object BoxA: TPaintBox
+      Align = Client
+      ClipChildren = True
+      ClipParent = True
+      Size.Width = 426.000000000000000000
+      Size.Height = 474.000000000000000000
+      Size.PlatformDefault = False
+      OnPaint = BoxAPaint
+    end
+    object LblA: TLabel
+      Align = Bottom
+      Position.Y = 474.000000000000000000
+      Size.Width = 426.000000000000000000
+      Size.Height = 92.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'person'
+      TabOrder = 0
+    end
+  end
+  object PanelB: TPanel
+    Align = Left
+    Position.X = 426.000000000000000000
+    Position.Y = 64.000000000000000000
+    Size.Width = 426.000000000000000000
+    Size.Height = 566.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 3
+    object BoxB: TPaintBox
+      Align = Client
+      ClipChildren = True
+      ClipParent = True
+      Size.Width = 426.000000000000000000
+      Size.Height = 474.000000000000000000
+      Size.PlatformDefault = False
+      OnPaint = BoxBPaint
+    end
+    object LblB: TLabel
+      Align = Bottom
+      Position.Y = 474.000000000000000000
+      Size.Width = 426.000000000000000000
+      Size.Height = 92.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'swimming pool'
+      TabOrder = 0
+    end
+  end
+  object PanelC: TPanel
+    Align = Client
+    Position.X = 852.000000000000000000
+    Position.Y = 64.000000000000000000
+    Size.Width = 428.000000000000000000
+    Size.Height = 566.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 4
+    object BoxC: TPaintBox
+      Align = Client
+      ClipChildren = True
+      ClipParent = True
+      Size.Width = 428.000000000000000000
+      Size.Height = 474.000000000000000000
+      Size.PlatformDefault = False
+      OnPaint = BoxCPaint
+    end
+    object LblC: TLabel
+      Align = Bottom
+      Position.Y = 474.000000000000000000
+      Size.Width = 428.000000000000000000
+      Size.Height = 92.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'shirt'
+      TabOrder = 0
+    end
+  end
+  object Timer1: TTimer
+    Interval = 50
+    OnTimer = Timer1Timer
+    Left = 24
+    Top = 120
+  end
+end

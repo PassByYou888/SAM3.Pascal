@@ -1,0 +1,117 @@
+object Sam3HtmlReportForm: T326HtmlReportForm
+  Left = 120
+  Top = 80
+  ClientHeight = 820
+  ClientWidth = 1280
+  Caption = '分割报告生成  -  SAM3 / LingoFuse'
+  Color = clBtnFace
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  OnCreate = FormCreate
+  OnClose = FormClose
+  Position = poScreenCenter
+  object pnlTop: TPanel
+    Left = 0
+    Top = 0
+    Width = 1280
+    Height = 330
+    Align = alTop
+    BevelOuter = bvNone
+    TabOrder = 0
+    object lblWords: TLabel
+      Left = 16
+      Top = 22
+      Width = 64
+      Height = 24
+      AutoSize = False
+      Caption = '提示词'
+    end
+    object edWords: TEdit
+      Left = 112
+      Top = 15
+      Width = 420
+      Height = 29
+      TabOrder = 0
+      Text = 'person'
+    end
+    object btnRun: TButton
+      Left = 548
+      Top = 13
+      Width = 170
+      Height = 36
+      Caption = '生成报告'
+      TabOrder = 1
+      OnClick = btnRunClick
+    end
+    object lblStatus: TLabel
+      Left = 736
+      Top = 24
+      Width = 528
+      Height = 24
+      AutoSize = False
+      Anchors = [akLeft, akTop, akRight]
+      Caption = '就绪'
+    end
+    object memoIntro: TMemo
+      Left = 16
+      Top = 60
+      Width = 1248
+      Height = 256
+      Anchors = [akLeft, akTop, akRight]
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssAutoVertical
+      TabOrder = 2
+    end
+  end
+  object pnlLog: TPanel
+    Left = 0
+    Top = 670
+    Width = 1280
+    Height = 150
+    Align = alBottom
+    BevelOuter = bvNone
+    TabOrder = 1
+    object memoLog: TMemo
+      Left = 6
+      Top = 6
+      Width = 1268
+      Height = 138
+      Align = alClient
+      BorderSpacing.Left = 6
+      BorderSpacing.Top = 6
+      BorderSpacing.Right = 6
+      BorderSpacing.Bottom = 6
+      ReadOnly = True
+      ScrollBars = ssBoth
+      TabOrder = 0
+      WordWrap = False
+    end
+  end
+  object pnlResult: TPanel
+    Left = 0
+    Top = 330
+    Width = 1280
+    Height = 340
+    Align = alClient
+    BevelOuter = bvNone
+    TabOrder = 2
+    object glResult: TDrawEngine_OpenGL
+      Left = 0
+      Top = 0
+      Width = 1280
+      Height = 340
+      Align = alClient
+      BorderSpacing.Top = 2
+      BorderSpacing.Bottom = 2
+    end
+  end
+  object Timer1: TTimer
+    Interval = 33
+    OnTimer = Timer1Timer
+    Left = 24
+    Top = 232
+  end
+end

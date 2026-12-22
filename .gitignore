@@ -1,0 +1,53 @@
+# --- Pascal build outputs and IDE scratch ---
+demos/lazarus/binary/
+demos/lazarus/Temp/
+demos/delphi/binary/
+demos/delphi/Temp/
+**/binary/
+**/Binary/
+**/Temp/
+*.exe
+*.dll
+*.ppu
+*.o
+*.or
+*.a
+*.dcu
+*.compiled
+*.rsm
+*.dsk
+*.local
+*.identcache
+*.projdata
+*.stat
+__history/
+__recovery/
+*.~*
+*.bak
+*.log
+
+# --- model weights (download with download_models.py) ---
+/models/
+*.gguf
+*.part
+
+# --- C++ build trees and staged deploys ---
+cpp/build*/
+cpp/build-*/
+cpp/golden/
+cpp/out/
+cpp/models/
+cpp/.venv/
+cpp/upstream/
+cpp/.cache/
+cpp/zlib_static/obj/
+cpp/zlib_static/lib/
+cpp/sam3_service_lf/build*/
+cpp/bindings/rust/target/
+cpp/bindings/python/sam3cpp/__pycache__/
+cpp/tools/__pycache__/
+**/__pycache__/
+*.pyc
+# --- runtime DLLs and vocabulary shipped on purpose ---
+!demos/runtime/*.dll
+!cpp/assets/*.gz

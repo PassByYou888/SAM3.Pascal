@@ -1,0 +1,119 @@
+{
+  "by_qtype": {
+    "F16": {
+      "bytes": 1588463104,
+      "tensor_count": 542
+    },
+    "F32": {
+      "bytes": 216321240,
+      "tensor_count": 826
+    }
+  },
+  "by_stage": {
+    "decoder": {
+      "bytes": 23887060,
+      "quantized_tensor_count": 0,
+      "tensor_count": 247
+    },
+    "encoder": {
+      "bytes": 19015680,
+      "quantized_tensor_count": 0,
+      "tensor_count": 156
+    },
+    "geometry": {
+      "bytes": 16474112,
+      "quantized_tensor_count": 0,
+      "tensor_count": 100
+    },
+    "grounding": {
+      "bytes": 4731904,
+      "quantized_tensor_count": 0,
+      "tensor_count": 10
+    },
+    "other": {
+      "bytes": 525312,
+      "quantized_tensor_count": 0,
+      "tensor_count": 2
+    },
+    "segmentation": {
+      "bytes": 4607492,
+      "quantized_tensor_count": 0,
+      "tensor_count": 32
+    },
+    "text": {
+      "bytes": 809768960,
+      "quantized_tensor_count": 0,
+      "tensor_count": 389
+    },
+    "vision_convs": {
+      "bytes": 31221760,
+      "quantized_tensor_count": 0,
+      "tensor_count": 44
+    },
+    "vision_trunk": {
+      "bytes": 894552064,
+      "quantized_tensor_count": 0,
+      "tensor_count": 388
+    }
+  },
+  "config": {
+    "index": "/Users/rpo/work/sam3cpp/models/mlx-sam3/model.safetensors.index.json",
+    "input": "/Users/rpo/work/sam3cpp/models/mlx-sam3/model.safetensors",
+    "output": "/Users/rpo/work/sam3cpp/models/sam3-image-f16.gguf",
+    "outtype": "f16",
+    "regex_overrides": [],
+    "report_only": false,
+    "scheme": "f16_ref",
+    "stage_overrides": {}
+  },
+  "fallback_samples": [],
+  "requested_vs_assigned": {
+    "F16->F16": 542,
+    "F32->F32": 826
+  },
+  "skipped_tensors": [
+    "backbone.vision_backbone.trunk.blocks.0.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.1.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.10.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.11.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.12.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.13.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.14.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.15.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.16.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.17.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.18.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.19.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.2.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.20.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.21.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.22.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.23.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.24.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.25.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.26.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.27.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.28.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.29.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.3.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.30.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.31.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.4.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.5.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.6.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.7.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.8.attn.freqs_cis",
+    "backbone.vision_backbone.trunk.blocks.9.attn.freqs_cis"
+  ],
+  "totals": {
+    "compression_vs_reference": 1.0637505054715362,
+    "compression_vs_source": 0.5304001220175376,
+    "output_bytes": 1804784344,
+    "quantized_tensor_count": 0,
+    "reference_bytes": 1696623724,
+    "skipped_tensor_count": 32,
+    "source_bytes": 3402684632,
+    "tensor_count": 1400,
+    "written_tensor_count": 1368
+  }
+}

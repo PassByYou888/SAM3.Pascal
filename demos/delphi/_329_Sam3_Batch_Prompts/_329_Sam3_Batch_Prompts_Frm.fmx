@@ -1,0 +1,110 @@
+﻿object _329_Sam3_Batch_Prompts_Form: T_329_Sam3_Batch_Prompts_Form
+  Left = 0
+  Top = 0
+  Caption = '多提示词批处理  -  SAM3 / LingoFuse'
+  ClientHeight = 840
+  ClientWidth = 1320
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnClose = FormClose
+  DesignerMasterStyle = 0
+  object PanelTop: TPanel
+    Align = Top
+    Size.Width = 1320.000000000000000000
+    Size.Height = 276.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object LblWords: TLabel
+      Position.X = 16.000000000000000000
+      Position.Y = 22.000000000000000000
+      Size.Width = 110.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = '提示词列表'
+      TabOrder = 0
+    end
+    object EdWords: TEdit
+      Position.X = 132.000000000000000000
+      Position.Y = 15.000000000000000000
+      Size.Width = 560.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'person|hair|water|lamp'
+      TabOrder = 1
+    end
+    object BtnRun: TButton
+      Position.X = 712.000000000000000000
+      Position.Y = 13.000000000000000000
+      Size.Width = 170.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      Text = '开始批处理'
+      OnClick = BtnRunClick
+    end
+    object LblStatus: TLabel
+      Anchors = [akLeft, akTop, akRight]
+      Position.X = 902.000000000000000000
+      Position.Y = 24.000000000000000000
+      Size.Width = 404.000000000000000000
+      Size.Height = 20.000000000000000000
+      Size.PlatformDefault = False
+      Text = '就绪'
+      TabOrder = 3
+    end
+    object MemoIntro: TMemo
+      Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+      DataDetectorTypes = []
+      ReadOnly = True
+      Position.X = 16.000000000000000000
+      Position.Y = 60.000000000000000000
+      Size.Width = 1288.000000000000000000
+      Size.Height = 206.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 4
+    end
+  end
+  object PanelLog: TPanel
+    Align = Bottom
+    Size.Width = 1320.000000000000000000
+    Size.Height = 150.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    object MemoLog: TMemo
+      Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+      DataDetectorTypes = []
+      Align = Client
+      Margins.Left = 6.000000000000000000
+      Margins.Top = 6.000000000000000000
+      Margins.Right = 6.000000000000000000
+      Margins.Bottom = 6.000000000000000000
+      Size.Width = 1320.000000000000000000
+      Size.Height = 150.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+    end
+  end
+  object PanelResult: TPanel
+    Align = Client
+    Size.Width = 1320.000000000000000000
+    Size.Height = 414.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 2
+    object BoxResult: TPaintBox
+      Align = Client
+      ClipChildren = True
+      ClipParent = True
+      Size.Width = 1320.000000000000000000
+      Size.Height = 414.000000000000000000
+      Size.PlatformDefault = False
+      OnPaint = BoxResultPaint
+    end
+  end
+  object Timer1: TTimer
+    Interval = 33
+    OnTimer = Timer1Timer
+    Left = 24
+    Top = 230
+  end
+end
