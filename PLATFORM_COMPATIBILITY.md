@@ -64,6 +64,7 @@
 
 ## 8. 构建与验证入口
 
+- Pascal Make：`pmmake demos\pmmake.pms` 生成/矫正 31 个 `.lpi` 与 30 个 `.dproj`；`pmmake demos\pmmake.pms --build --mode=Release` 驱动全量构建。
 - Lazarus：`cd demos\lazarus\_310_Sam3_Text_Segment` 后 `lazbuild _310_Sam3_Text_Segment.lpi`；或对 31 个 `.lpi` 批量 `lazbuild -B`。
 - Delphi：`call "<Studio>\bin\rsvars.bat"` 后 `msbuild /nologo /t:Build /p:Config=Release /p:Platform=Win64 <工程>.dproj`；并行构建时为每个工程传入独立 `DCC_DcuOutput`。其中 `<Studio>` 为 Embarcadero Studio 37.0 安装目录（默认 `Program Files (x86)\Embarcadero\Studio\37.0`）。
 - C++ 引擎：`cd cpp` 后 `pwsh .\build_cpu.ps1` 或 `pwsh .\build_cuda.ps1`；服务：`cd cpp\sam3_service_lf` 后 `pwsh .\build_service.ps1`（`-Cuda` 开 CUDA）。

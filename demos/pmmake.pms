@@ -1,0 +1,44 @@
+# ===========================================================================
+# SAM3.Pascal demo build script (Pascal Make / pmmake)
+#
+#   pmmake demos\pmmake.pms
+#   pmmake demos\pmmake.pms --build --mode=Release
+#
+# Discovers the 31 Lazarus demos (.lpr -> .lpi) and 30 Delphi demos
+# (.dpr -> .dproj), generates/corrects each project beside its source, and
+# builds through lazbuild / msbuild.  All paths are relative to this script's
+# folder, so the repository stays relocatable.
+# ===========================================================================
+
+defaults begin
+  kind        = auto;
+  optimize    = 2;
+  debuginfo   = off;
+  modes       = Debug, Release;
+  defaultmode = Release;
+  emitpaths   = on;
+  scan        = off;
+end
+
+discover 'lazarus' begin
+  depth    = 2;
+  kinds    = lpi;
+  missing  = generate;
+  existing = replace;
+  kind     = auto;
+  requires = LazOpenGLContext;
+  unitpath = 'lazarus\Common', '..\src', '..\dep';
+  output   = 'lazarus\binary';
+  intdir   = '..\Temp\dcu\${project}';
+end
+
+discover 'delphi' begin
+  depth    = 2;
+  kinds    = dproj;
+  missing  = generate;
+  existing = replace;
+  kind     = auto;
+  unitpath = 'delphi\Common', '..\src', '..\dep';
+  output   = 'delphi\binary';
+  intdir   = '..\Temp\dcu\${project}';
+end

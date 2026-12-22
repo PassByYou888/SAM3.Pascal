@@ -41,6 +41,7 @@ The repository was exported from the author's mother tree and packaged as a stan
 
 ## Ready to use
 
+- **Pascal Make entry point**: `pmmake demos\pmmake.pms` generates/corrects all 31 Lazarus `.lpi` and 30 Delphi `.dproj` projects; `pmmake demos\pmmake.pms --build --mode=Release` builds them through `lazbuild` / `msbuild` with repository-relative paths.
 - **Build a demo directly**: clone and open any project under `demos/lazarus/` or `demos/delphi/` (`.lpi` / `.dproj` already carry repository-relative search paths), or build in batch with `lazbuild` / `msbuild`; every dependency lives in `src/` and `dep/`.
 - **Use it from your own project**: add `src/` and `dep/` to the search path (Delphi `DCC_UnitSearchPath`; FPC `-Fu` or `.lpi` `OtherUnitFiles`) and `uses Z.Sam3.API, Z.Sam3.Runtime;`. For spawn-on-demand borrow `Sam3BootOrLaunch` from `demos/lazarus/Common/Sam3Port.Kit.pas` (Delphi: `demos/delphi/Common/Z.Sam3.FMX.pas`).
 - **Local service**: the model and `sam3_service.exe` are not shipped; fetch weights with `python download_models.py`, build the service with `cpp/sam3_service_lf/build_service.ps1`, then place the 5 DLLs from `demos/runtime`, the service and the model beside the demo exe.

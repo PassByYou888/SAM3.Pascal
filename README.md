@@ -41,6 +41,7 @@ SAM3.Pascal 是 Meta SAM 3（Segment Anything with Concepts）的 Pascal 侧发�
 
 ## 拿来就能用
 
+- **Pascal Make 统一入口**：`pmmake demos\pmmake.pms` 生成/矫正 31 个 Lazarus `.lpi` 与 30 个 Delphi `.dproj`，`pmmake demos\pmmake.pms --build --mode=Release` 通过 `lazbuild` / `msbuild` 批量构建；所有路径均为仓库相对路径。
 - **直接编译演示**：克隆后打开 `demos/lazarus/` 或 `demos/delphi/` 下任一工程（`.lpi` / `.dproj` 已写仓库相对搜索路径），或用 `lazbuild` / `msbuild` 批量编译；所有依赖都在 `src/` 与 `dep/`。
 - **接入自己的工程**：把 `src/` 与 `dep/` 加入搜索路径（Delphi：`DCC_UnitSearchPath`；FPC：`-Fu` 或 `.lpi` 的 `OtherUnitFiles`），`uses Z.Sam3.API, Z.Sam3.Runtime;` 即可开始；需要“没服务就拉起”时借用 `demos/lazarus/Common/Sam3Port.Kit.pas`（或 Delphi 的 `demos/delphi/Common/Z.Sam3.FMX.pas`）里的 `Sam3BootOrLaunch`。
 - **本地服务对接**：模型与 `sam3_service.exe` 不随仓库分发；用 `python download_models.py` 取权重，用 `cpp/sam3_service_lf/build_service.ps1` 编服务，再把 `demos/runtime` 的 5 个 DLL 与服务、模型放到演示 exe 同目录即可运行。
