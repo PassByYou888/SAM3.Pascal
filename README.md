@@ -1,5 +1,8 @@
 # SAM3.Pascal
 
+> **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [zpascal.net/capability/sam3-pascal.html](https://zpascal.net/capability/sam3-pascal.html) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/SAM3.Pascal/issues)
+
+
 > **开发理念：以人类为中心，借助 AI 的力量。** 老张的所有项目都坚持这一原则：离开 AI 之后，人类仍然可以胜任并接手现有的开发。例如，你现在使用一个仓库的代码继续开发，可以完全脱离 AI，依靠源码、文档和常规工程流程独立完成；AI 只是加速开发的力量，不是接手项目的门槛。
 
 **纯 Pascal 的 SAM3 分割客户端 + C++ 引擎源码 + 两套共 61 台演示**——把 Meta SAM 3 的 C++ 推理引擎（基于 ggml 的 GGUF 实现，附 LingoFuse IPC 服务层）与 Delphi / Free Pascal 客户端库 `Z.Sam3.*` 整理为可独立编译、可复现、可发布的仓库：31 台 Lazarus LCL 演示、30 台 Delphi FMX 演示、59 张实拍截图。面向 **Delphi 37** 与 **Free Pascal 3.2.2 / Lazarus 4.8**（Windows x64）。
