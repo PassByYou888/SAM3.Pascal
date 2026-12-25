@@ -2,6 +2,7 @@
 
 > **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [zpascal.net/capability/sam3-pascal.html](https://zpascal.net/capability/sam3-pascal.html) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/SAM3.Pascal/issues)
 
+> 中文版：[README.md](README.md) | English version: [README_en.md](README_en.md)
 
 > **开发理念：以人类为中心，借助 AI 的力量。** 老张的所有项目都坚持这一原则：离开 AI 之后，人类仍然可以胜任并接手现有的开发。例如，你现在使用一个仓库的代码继续开发，可以完全脱离 AI，依靠源码、文档和常规工程流程独立完成；AI 只是加速开发的力量，不是接手项目的门槛。
 
@@ -202,183 +203,183 @@ SAM3.Pascal 是 Meta SAM 3（Segment Anything with Concepts）的 Pascal 侧发�
 ### Lazarus LCL 套件（31 张）
 
 文本提示出掩膜，参考实现；产物 `_result.json`、掩膜 PNG —— _310_Sam3_Text_Segment · 最小窗口
-![_310_Sam3_Text_Segment screen](demos/screenshots/lazarus/_310_Sam3_Text_Segment_screen.jpg)
+![_310_Sam3_Text_Segment 界面截图](demos/screenshots/lazarus/_310_Sam3_Text_Segment_screen.jpg)
 
 点提示与框提示代替文本；产物 `_result.json` —— _311_Sam3_Point_Prompt · 最小窗口
-![_311_Sam3_Point_Prompt screen](demos/screenshots/lazarus/_311_Sam3_Point_Prompt_screen.jpg)
+![_311_Sam3_Point_Prompt 界面截图](demos/screenshots/lazarus/_311_Sam3_Point_Prompt_screen.jpg)
 
 同一张图、三个提示词、三张预览；产物 `_sheet.png` —— _312_Sam3_Prompt_Sweep · 最小窗口
-![_312_Sam3_Prompt_Sweep screen](demos/screenshots/lazarus/_312_Sam3_Prompt_Sweep_screen.jpg)
+![_312_Sam3_Prompt_Sweep 界面截图](demos/screenshots/lazarus/_312_Sam3_Prompt_Sweep_screen.jpg)
 
 轮询 `sam3_info`，用 Z.DrawEngine 画服务状态；产物 `_run.log` —— _313_Sam3_Service_Monitor · 最小窗口
-![_313_Sam3_Service_Monitor screen](demos/screenshots/lazarus/_313_Sam3_Service_Monitor_screen.jpg)
+![_313_Sam3_Service_Monitor 界面截图](demos/screenshots/lazarus/_313_Sam3_Service_Monitor_screen.jpg)
 
 掩膜转 Z 多边形图，九种度量；产物 `_result.json` —— _314_Sam3_Mask_Geometry · 最小窗口
-![_314_Sam3_Mask_Geometry screen](demos/screenshots/lazarus/_314_Sam3_Mask_Geometry_screen.jpg)
+![_314_Sam3_Mask_Geometry 界面截图](demos/screenshots/lazarus/_314_Sam3_Mask_Geometry_screen.jpg)
 
 同一掩膜流，三种容差；产物 `_result.json` —— _315_Sam3_Geometry_Sweep · 最小窗口
-![_315_Sam3_Geometry_Sweep screen](demos/screenshots/lazarus/_315_Sam3_Geometry_Sweep_screen.jpg)
+![_315_Sam3_Geometry_Sweep 界面截图](demos/screenshots/lazarus/_315_Sam3_Geometry_Sweep_screen.jpg)
 
 几何结果驱动下一步（ROI 裁剪而非掩膜）；产物 `_roi.png` —— _316_Sam3_Geometry_Roi · 最小窗口
-![_316_Sam3_Geometry_Roi screen](demos/screenshots/lazarus/_316_Sam3_Geometry_Roi_screen.jpg)
+![_316_Sam3_Geometry_Roi 界面截图](demos/screenshots/lazarus/_316_Sam3_Geometry_Roi_screen.jpg)
 
 rich 提示：presence、语义图、top-k 实例；产物 `_result.json` —— _317_Sam3_Rich_Presence · 最小窗口
-![_317_Sam3_Rich_Presence screen](demos/screenshots/lazarus/_317_Sam3_Rich_Presence_screen.jpg)
+![_317_Sam3_Rich_Presence 界面截图](demos/screenshots/lazarus/_317_Sam3_Rich_Presence_screen.jpg)
 
 rich 提示的几何组合与会话复用；产物 `_result.json` —— _318_Sam3_Rich_Geometry · 最小窗口
-![_318_Sam3_Rich_Geometry screen](demos/screenshots/lazarus/_318_Sam3_Rich_Geometry_screen.jpg)
+![_318_Sam3_Rich_Geometry 界面截图](demos/screenshots/lazarus/_318_Sam3_Rich_Geometry_screen.jpg)
 
 清理链五档并排，逐档 IoU；产物 `_compare.png` —— _319_Sam3_Morph_Compare · 最小窗口
-![_319_Sam3_Morph_Compare screen](demos/screenshots/lazarus/_319_Sam3_Morph_Compare_screen.jpg)
+![_319_Sam3_Morph_Compare 界面截图](demos/screenshots/lazarus/_319_Sam3_Morph_Compare_screen.jpg)
 
 会话复用基准；产物 `_bench.csv` —— _320_Sam3_Session_Bench · 最小窗口
-![_320_Sam3_Session_Bench screen](demos/screenshots/lazarus/_320_Sam3_Session_Bench_screen.jpg)
+![_320_Sam3_Session_Bench 界面截图](demos/screenshots/lazarus/_320_Sam3_Session_Bench_screen.jpg)
 
 一次推理一整套交付包；产物 `_321_pack\` —— _321_Sam3_Export_Pack · 最小窗口
-![_321_Sam3_Export_Pack screen](demos/screenshots/lazarus/_321_Sam3_Export_Pack_screen.jpg)
+![_321_Sam3_Export_Pack 界面截图](demos/screenshots/lazarus/_321_Sam3_Export_Pack_screen.jpg)
 
 置信阈值扫描，五次推理；产物 `_sweep.csv` —— _322_Sam3_Threshold_Sweep · 最小窗口
-![_322_Sam3_Threshold_Sweep screen](demos/screenshots/lazarus/_322_Sam3_Threshold_Sweep_screen.jpg)
+![_322_Sam3_Threshold_Sweep 界面截图](demos/screenshots/lazarus/_322_Sam3_Threshold_Sweep_screen.jpg)
 
 粗语义图与精确掩膜对比；产物 `_map.png` —— _323_Sam3_Semantic_Map · 最小窗口
-![_323_Sam3_Semantic_Map screen](demos/screenshots/lazarus/_323_Sam3_Semantic_Map_screen.jpg)
+![_323_Sam3_Semantic_Map 界面截图](demos/screenshots/lazarus/_323_Sam3_Semantic_Map_screen.jpg)
 
 掩膜转矢量 SVG，全区域含洞；产物 `_outline.svg` —— _324_Sam3_Geometry_SVG · 最小窗口
-![_324_Sam3_Geometry_SVG screen](demos/screenshots/lazarus/_324_Sam3_Geometry_SVG_screen.jpg)
+![_324_Sam3_Geometry_SVG 界面截图](demos/screenshots/lazarus/_324_Sam3_Geometry_SVG_screen.jpg)
 
 一次推理，一文件夹实例裁剪；产物 `_325_crops\` —— _325_Sam3_Instance_Crops · 最小窗口
-![_325_Sam3_Instance_Crops screen](demos/screenshots/lazarus/_325_Sam3_Instance_Crops_screen.jpg)
+![_325_Sam3_Instance_Crops 界面截图](demos/screenshots/lazarus/_325_Sam3_Instance_Crops_screen.jpg)
 
 一次分割生成自包含 HTML 报告；产物 `_326_report\` —— _326_Sam3_HTML_Report · 最小窗口
-![_326_Sam3_HTML_Report screen](demos/screenshots/lazarus/_326_Sam3_HTML_Report_screen.jpg)
+![_326_Sam3_HTML_Report 界面截图](demos/screenshots/lazarus/_326_Sam3_HTML_Report_screen.jpg)
 
 两个概念两张掩膜，集合图；产物 `_set.png` —— _327_Sam3_Mask_Intersect · 最小窗口
-![_327_Sam3_Mask_Intersect screen](demos/screenshots/lazarus/_327_Sam3_Mask_Intersect_screen.jpg)
+![_327_Sam3_Mask_Intersect 界面截图](demos/screenshots/lazarus/_327_Sam3_Mask_Intersect_screen.jpg)
 
 粗语义图 vs 精确掩膜；产物 `_result.json` —— _328_Sam3_Semantic_vs_Mask · 最小窗口
-![_328_Sam3_Semantic_vs_Mask screen](demos/screenshots/lazarus/_328_Sam3_Semantic_vs_Mask_screen.jpg)
+![_328_Sam3_Semantic_vs_Mask 界面截图](demos/screenshots/lazarus/_328_Sam3_Semantic_vs_Mask_screen.jpg)
 
 提示词列表进、带标签批量出；产物 `_329_batch\` —— _329_Sam3_Batch_Prompts · 最小窗口
-![_329_Sam3_Batch_Prompts screen](demos/screenshots/lazarus/_329_Sam3_Batch_Prompts_screen.jpg)
+![_329_Sam3_Batch_Prompts 界面截图](demos/screenshots/lazarus/_329_Sam3_Batch_Prompts_screen.jpg)
 
 整条链路部署自检；产物 `_result.json` —— _330_Sam3_Api_Smoke · 最小窗口
-![_330_Sam3_Api_Smoke screen](demos/screenshots/lazarus/_330_Sam3_Api_Smoke_screen.jpg)
+![_330_Sam3_Api_Smoke 界面截图](demos/screenshots/lazarus/_330_Sam3_Api_Smoke_screen.jpg)
 
 单掩膜多边形简化阶梯；产物 `_ladder.png` —— _331_Sam3_Geometry_Simplify · 最小窗口
-![_331_Sam3_Geometry_Simplify screen](demos/screenshots/lazarus/_331_Sam3_Geometry_Simplify_screen.jpg)
+![_331_Sam3_Geometry_Simplify 界面截图](demos/screenshots/lazarus/_331_Sam3_Geometry_Simplify_screen.jpg)
 
 同一提示的全部实例合并为并集掩膜；产物 `_union.png` —— _332_Sam3_Mask_Union · 最小窗口
-![_332_Sam3_Mask_Union screen](demos/screenshots/lazarus/_332_Sam3_Mask_Union_screen.jpg)
+![_332_Sam3_Mask_Union 界面截图](demos/screenshots/lazarus/_332_Sam3_Mask_Union_screen.jpg)
 
 轻量 SVG 导出并与掩膜对照度量；产物 `_result.json` —— _333_Sam3_Geo_SVG_Light · 最小窗口
-![_333_Sam3_Geo_SVG_Light screen](demos/screenshots/lazarus/_333_Sam3_Geo_SVG_Light_screen.jpg)
+![_333_Sam3_Geo_SVG_Light 界面截图](demos/screenshots/lazarus/_333_Sam3_Geo_SVG_Light_screen.jpg)
 
 四档透明度掩膜叠加；产物 `_tint.png` —— _334_Sam3_Overlay_Tint · 最小窗口
-![_334_Sam3_Overlay_Tint screen](demos/screenshots/lazarus/_334_Sam3_Overlay_Tint_screen.jpg)
+![_334_Sam3_Overlay_Tint 界面截图](demos/screenshots/lazarus/_334_Sam3_Overlay_Tint_screen.jpg)
 
 二值形态学 erode / dilate / open / close 带 IoU；产物 `_result.json` —— _335_Sam3_Mask_Morph · 最小窗口
-![_335_Sam3_Mask_Morph screen](demos/screenshots/lazarus/_335_Sam3_Mask_Morph_screen.jpg)
+![_335_Sam3_Mask_Morph 界面截图](demos/screenshots/lazarus/_335_Sam3_Mask_Morph_screen.jpg)
 
 掩膜转训练标签并回读；产物 `_check.png` —— _336_Sam3_Dataset_Labels · 最小窗口
-![_336_Sam3_Dataset_Labels screen](demos/screenshots/lazarus/_336_Sam3_Dataset_Labels_screen.jpg)
+![_336_Sam3_Dataset_Labels 界面截图](demos/screenshots/lazarus/_336_Sam3_Dataset_Labels_screen.jpg)
 
 点提示多目标，逐个出 COCO / YOLO 标签；产物 `_coco_multi.json` —— _337_Sam3_Multi_Labels · 最小窗口
-![_337_Sam3_Multi_Labels screen](demos/screenshots/lazarus/_337_Sam3_Multi_Labels_screen.jpg)
+![_337_Sam3_Multi_Labels 界面截图](demos/screenshots/lazarus/_337_Sam3_Multi_Labels_screen.jpg)
 
 抠图：RGBA 抠图、绿幕、白底；产物 `_sheet.png` —— _338_Sam3_Cutout_Pack · 最小窗口
-![_338_Sam3_Cutout_Pack screen](demos/screenshots/lazarus/_338_Sam3_Cutout_Pack_screen.jpg)
+![_338_Sam3_Cutout_Pack 界面截图](demos/screenshots/lazarus/_338_Sam3_Cutout_Pack_screen.jpg)
 
 YOLO / COCO 标签文件回读审计；产物 `_review.png` —— _339_Sam3_Label_Review · 最小窗口
-![_339_Sam3_Label_Review screen](demos/screenshots/lazarus/_339_Sam3_Label_Review_screen.jpg)
+![_339_Sam3_Label_Review 界面截图](demos/screenshots/lazarus/_339_Sam3_Label_Review_screen.jpg)
 
 合成环 + 洞中岛 + 方块，逐区域度量；产物 `_render.png`（仅 Lazarus） —— _340_Sam3_Geo_Islands · 最小窗口
-![_340_Sam3_Geo_Islands screen](demos/screenshots/lazarus/_340_Sam3_Geo_Islands_screen.jpg)
+![_340_Sam3_Geo_Islands 界面截图](demos/screenshots/lazarus/_340_Sam3_Geo_Islands_screen.jpg)
 
 ### Delphi FMX 套件（28 张）
 
 文本提示出掩膜，参考实现；产物 `_result.json`、掩膜 PNG —— _310_Sam3_Text_Segment · 最小窗口
-![_310_Sam3_Text_Segment screen](demos/screenshots/delphi/_310_Sam3_Text_Segment_screen.jpg)
+![_310_Sam3_Text_Segment 界面截图](demos/screenshots/delphi/_310_Sam3_Text_Segment_screen.jpg)
 
 点提示与框提示代替文本；产物 `_result.json` —— _311_Sam3_Point_Prompt · 最小窗口
-![_311_Sam3_Point_Prompt screen](demos/screenshots/delphi/_311_Sam3_Point_Prompt_screen.jpg)
+![_311_Sam3_Point_Prompt 界面截图](demos/screenshots/delphi/_311_Sam3_Point_Prompt_screen.jpg)
 
 同一张图、三个提示词、三张预览；产物 `_sheet.png` —— _312_Sam3_Prompt_Sweep · 最小窗口
-![_312_Sam3_Prompt_Sweep screen](demos/screenshots/delphi/_312_Sam3_Prompt_Sweep_screen.jpg)
+![_312_Sam3_Prompt_Sweep 界面截图](demos/screenshots/delphi/_312_Sam3_Prompt_Sweep_screen.jpg)
 
 轮询 `sam3_info`，用 Z.DrawEngine 画服务状态；产物 `_run.log` —— _313_Sam3_Service_Monitor · 最小窗口
-![_313_Sam3_Service_Monitor screen](demos/screenshots/delphi/_313_Sam3_Service_Monitor_screen.jpg)
+![_313_Sam3_Service_Monitor 界面截图](demos/screenshots/delphi/_313_Sam3_Service_Monitor_screen.jpg)
 
 掩膜转 Z 多边形图，九种度量；产物 `_result.json` —— _314_Sam3_Mask_Geometry · 最小窗口
-![_314_Sam3_Mask_Geometry screen](demos/screenshots/delphi/_314_Sam3_Mask_Geometry_screen.jpg)
+![_314_Sam3_Mask_Geometry 界面截图](demos/screenshots/delphi/_314_Sam3_Mask_Geometry_screen.jpg)
 
 同一掩膜流，三种容差；产物 `_result.json` —— _315_Sam3_Geometry_Sweep · 最小窗口
-![_315_Sam3_Geometry_Sweep screen](demos/screenshots/delphi/_315_Sam3_Geometry_Sweep_screen.jpg)
+![_315_Sam3_Geometry_Sweep 界面截图](demos/screenshots/delphi/_315_Sam3_Geometry_Sweep_screen.jpg)
 
 几何结果驱动下一步（ROI 裁剪而非掩膜）；产物 `_roi.png` —— _316_Sam3_Geometry_Roi · 最小窗口
-![_316_Sam3_Geometry_Roi screen](demos/screenshots/delphi/_316_Sam3_Geometry_Roi_screen.jpg)
+![_316_Sam3_Geometry_Roi 界面截图](demos/screenshots/delphi/_316_Sam3_Geometry_Roi_screen.jpg)
 
 清理链五档并排，逐档 IoU；产物 `_compare.png` —— _319_Sam3_Morph_Compare · 最小窗口
-![_319_Sam3_Morph_Compare screen](demos/screenshots/delphi/_319_Sam3_Morph_Compare_screen.jpg)
+![_319_Sam3_Morph_Compare 界面截图](demos/screenshots/delphi/_319_Sam3_Morph_Compare_screen.jpg)
 
 会话复用基准；产物 `_bench.csv` —— _320_Sam3_Session_Bench · 最小窗口
-![_320_Sam3_Session_Bench screen](demos/screenshots/delphi/_320_Sam3_Session_Bench_screen.jpg)
+![_320_Sam3_Session_Bench 界面截图](demos/screenshots/delphi/_320_Sam3_Session_Bench_screen.jpg)
 
 一次推理一整套交付包；产物 `_321_pack\` —— _321_Sam3_Export_Pack · 最小窗口
-![_321_Sam3_Export_Pack screen](demos/screenshots/delphi/_321_Sam3_Export_Pack_screen.jpg)
+![_321_Sam3_Export_Pack 界面截图](demos/screenshots/delphi/_321_Sam3_Export_Pack_screen.jpg)
 
 置信阈值扫描，五次推理；产物 `_sweep.csv` —— _322_Sam3_Threshold_Sweep · 最小窗口
-![_322_Sam3_Threshold_Sweep screen](demos/screenshots/delphi/_322_Sam3_Threshold_Sweep_screen.jpg)
+![_322_Sam3_Threshold_Sweep 界面截图](demos/screenshots/delphi/_322_Sam3_Threshold_Sweep_screen.jpg)
 
 粗语义图与精确掩膜对比；产物 `_map.png` —— _323_Sam3_Semantic_Map · 最小窗口
-![_323_Sam3_Semantic_Map screen](demos/screenshots/delphi/_323_Sam3_Semantic_Map_screen.jpg)
+![_323_Sam3_Semantic_Map 界面截图](demos/screenshots/delphi/_323_Sam3_Semantic_Map_screen.jpg)
 
 掩膜转矢量 SVG，全区域含洞；产物 `_outline.svg` —— _324_Sam3_Geometry_SVG · 最小窗口
-![_324_Sam3_Geometry_SVG screen](demos/screenshots/delphi/_324_Sam3_Geometry_SVG_screen.jpg)
+![_324_Sam3_Geometry_SVG 界面截图](demos/screenshots/delphi/_324_Sam3_Geometry_SVG_screen.jpg)
 
 一次推理，一文件夹实例裁剪；产物 `_325_crops\` —— _325_Sam3_Instance_Crops · 最小窗口
-![_325_Sam3_Instance_Crops screen](demos/screenshots/delphi/_325_Sam3_Instance_Crops_screen.jpg)
+![_325_Sam3_Instance_Crops 界面截图](demos/screenshots/delphi/_325_Sam3_Instance_Crops_screen.jpg)
 
 一次分割生成自包含 HTML 报告；产物 `_326_report\` —— _326_Sam3_HTML_Report · 最小窗口
-![_326_Sam3_HTML_Report screen](demos/screenshots/delphi/_326_Sam3_HTML_Report_screen.jpg)
+![_326_Sam3_HTML_Report 界面截图](demos/screenshots/delphi/_326_Sam3_HTML_Report_screen.jpg)
 
 两个概念两张掩膜，集合图；产物 `_set.png` —— _327_Sam3_Mask_Intersect · 最小窗口
-![_327_Sam3_Mask_Intersect screen](demos/screenshots/delphi/_327_Sam3_Mask_Intersect_screen.jpg)
+![_327_Sam3_Mask_Intersect 界面截图](demos/screenshots/delphi/_327_Sam3_Mask_Intersect_screen.jpg)
 
 粗语义图 vs 精确掩膜；产物 `_result.json` —— _328_Sam3_Semantic_vs_Mask · 最小窗口
-![_328_Sam3_Semantic_vs_Mask screen](demos/screenshots/delphi/_328_Sam3_Semantic_vs_Mask_screen.jpg)
+![_328_Sam3_Semantic_vs_Mask 界面截图](demos/screenshots/delphi/_328_Sam3_Semantic_vs_Mask_screen.jpg)
 
 提示词列表进、带标签批量出；产物 `_329_batch\` —— _329_Sam3_Batch_Prompts · 最小窗口
-![_329_Sam3_Batch_Prompts screen](demos/screenshots/delphi/_329_Sam3_Batch_Prompts_screen.jpg)
+![_329_Sam3_Batch_Prompts 界面截图](demos/screenshots/delphi/_329_Sam3_Batch_Prompts_screen.jpg)
 
 整条链路部署自检；产物 `_result.json` —— _330_Sam3_Api_Smoke · 最小窗口
-![_330_Sam3_Api_Smoke screen](demos/screenshots/delphi/_330_Sam3_Api_Smoke_screen.jpg)
+![_330_Sam3_Api_Smoke 界面截图](demos/screenshots/delphi/_330_Sam3_Api_Smoke_screen.jpg)
 
 单掩膜多边形简化阶梯；产物 `_ladder.png` —— _331_Sam3_Geometry_Simplify · 最小窗口
-![_331_Sam3_Geometry_Simplify screen](demos/screenshots/delphi/_331_Sam3_Geometry_Simplify_screen.jpg)
+![_331_Sam3_Geometry_Simplify 界面截图](demos/screenshots/delphi/_331_Sam3_Geometry_Simplify_screen.jpg)
 
 同一提示的全部实例合并为并集掩膜；产物 `_union.png` —— _332_Sam3_Mask_Union · 最小窗口
-![_332_Sam3_Mask_Union screen](demos/screenshots/delphi/_332_Sam3_Mask_Union_screen.jpg)
+![_332_Sam3_Mask_Union 界面截图](demos/screenshots/delphi/_332_Sam3_Mask_Union_screen.jpg)
 
 轻量 SVG 导出并与掩膜对照度量；产物 `_result.json` —— _333_Sam3_Geo_SVG_Light · 最小窗口
-![_333_Sam3_Geo_SVG_Light screen](demos/screenshots/delphi/_333_Sam3_Geo_SVG_Light_screen.jpg)
+![_333_Sam3_Geo_SVG_Light 界面截图](demos/screenshots/delphi/_333_Sam3_Geo_SVG_Light_screen.jpg)
 
 四档透明度掩膜叠加；产物 `_tint.png` —— _334_Sam3_Overlay_Tint · 最小窗口
-![_334_Sam3_Overlay_Tint screen](demos/screenshots/delphi/_334_Sam3_Overlay_Tint_screen.jpg)
+![_334_Sam3_Overlay_Tint 界面截图](demos/screenshots/delphi/_334_Sam3_Overlay_Tint_screen.jpg)
 
 二值形态学 erode / dilate / open / close 带 IoU；产物 `_result.json` —— _335_Sam3_Mask_Morph · 最小窗口
-![_335_Sam3_Mask_Morph screen](demos/screenshots/delphi/_335_Sam3_Mask_Morph_screen.jpg)
+![_335_Sam3_Mask_Morph 界面截图](demos/screenshots/delphi/_335_Sam3_Mask_Morph_screen.jpg)
 
 掩膜转训练标签并回读；产物 `_check.png` —— _336_Sam3_Dataset_Labels · 最小窗口
-![_336_Sam3_Dataset_Labels screen](demos/screenshots/delphi/_336_Sam3_Dataset_Labels_screen.jpg)
+![_336_Sam3_Dataset_Labels 界面截图](demos/screenshots/delphi/_336_Sam3_Dataset_Labels_screen.jpg)
 
 点提示多目标，逐个出 COCO / YOLO 标签；产物 `_coco_multi.json` —— _337_Sam3_Multi_Labels · 最小窗口
-![_337_Sam3_Multi_Labels screen](demos/screenshots/delphi/_337_Sam3_Multi_Labels_screen.jpg)
+![_337_Sam3_Multi_Labels 界面截图](demos/screenshots/delphi/_337_Sam3_Multi_Labels_screen.jpg)
 
 抠图：RGBA 抠图、绿幕、白底；产物 `_sheet.png` —— _338_Sam3_Cutout_Pack · 最小窗口
-![_338_Sam3_Cutout_Pack screen](demos/screenshots/delphi/_338_Sam3_Cutout_Pack_screen.jpg)
+![_338_Sam3_Cutout_Pack 界面截图](demos/screenshots/delphi/_338_Sam3_Cutout_Pack_screen.jpg)
 
 YOLO / COCO 标签文件回读审计；产物 `_review.png` —— _339_Sam3_Label_Review · 最小窗口
-![_339_Sam3_Label_Review screen](demos/screenshots/delphi/_339_Sam3_Label_Review_screen.jpg)
+![_339_Sam3_Label_Review 界面截图](demos/screenshots/delphi/_339_Sam3_Label_Review_screen.jpg)
 
 ---
 
