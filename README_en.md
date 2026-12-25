@@ -1,5 +1,9 @@
 # SAM3.Pascal
 
+> **Z-series open-source navigation**: this project is part of the Z-series open-source ecosystem. Project entry [zpascal.net/capability/sam3-pascal.html](https://zpascal.net/capability/sam3-pascal.html) · Capability and download overview [zpascal.net](https://zpascal.net/) · Desktop workbench [Z-Studio](https://zpascal.net/zstudio.html) · GitHub [@PassByYou888](https://github.com/PassByYou888) · Feedback [Issues](https://github.com/PassByYou888/SAM3.Pascal/issues)
+
+> Chinese version: [README.md](README.md) | English version: [README_en.md](README_en.md)
+
 > **Development philosophy: human-centred, AI-assisted.** Every project by Lao Zhang follows this rule: after the AI is gone, a human can still take over and carry the work forward. You can continue developing this repository completely without AI, relying on the source code, documentation and ordinary engineering workflow. AI is an accelerator, never a prerequisite for taking over a project.
 
 **Pure Pascal SAM 3 segmentation client + C++ engine sources + 61 runnable demos in two suites** — Meta SAM 3's C++ inference engine (ggml-based GGUF implementation with a LingoFuse IPC service layer) and the Delphi / Free Pascal client library `Z.Sam3.*`, packaged as a standalone, reproducible, publishable repository: 31 Lazarus LCL demos, 30 Delphi FMX demos, 59 real window captures. Targets **Delphi 37** and **Free Pascal 3.2.2 / Lazarus 4.8** (Windows x64).
